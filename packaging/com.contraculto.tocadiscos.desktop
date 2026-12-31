@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Tocadiscos
+GenericName=Music Player
+Comment=Play and browse your local MP3 and FLAC music collection
+Exec=tocadiscos
+Icon=tocadiscos
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;audio;player;mp3;flac;
+StartupWMClass=tocadiscos

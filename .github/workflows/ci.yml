@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install Fyne build and runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libgl1-mesa-dev libx11-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libxi-dev libxxf86vm-dev libwayland-dev libxkbcommon-dev \
+            libgl1 libegl1 sqlite3 xvfb xauth
+      - name: Install pinned linters and vulnerability scanner
+        run: |
+          go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          echo "$HOME/go/bin" >> "$GITHUB_PATH"
+      - name: Local gate
+        run: ./scripts/test.sh
+      - name: Full fixture gate
+        run: ./scripts/test-full.sh
+      - name: Audio engine stress tests
+        run: go test -race -tags migrated_fynedo -count=5 ./internal/player
+      - name: Vulnerability check
+        run: govulncheck ./...
