@@ -1,8 +1,10 @@
 # Tocadiscos
 
-A Linux desktop music player for local MP3 and FLAC collections, built with Go and Fyne and styled after a printed fanzine (Rosa paper and Midnight dark themes, Anton, Space Grotesk, Space Mono).
+A Linux desktop music player for local MP3 and FLAC collections, built with Go and Fyne. The interface uses two themes, Rosa and Midnight.
 
-Tocadiscos is a self-contained music player: it scans your music folders into its own SQLite catalog and decodes and plays MP3 and FLAC with its own built-in Go audio engine inside the app process. It never writes tags, sidecar files or cover art into your music folders. Last.fm scrobbling is optional and off until you connect an account with your own API credentials.
+Website: [contraculto.com/tocadiscos](https://contraculto.com/tocadiscos/)
+
+Tocadiscos scans your music folders into a SQLite catalog and decodes and plays files with its own Go audio engine inside the app process. It never writes tags, sidecar files or cover art into your music folders. Last.fm scrobbling is optional and off until you connect an account with your own API credentials.
 
 ## Screenshots
 
